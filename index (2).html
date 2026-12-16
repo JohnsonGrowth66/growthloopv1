@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowthLoop | Performance Marketing Agency in Malaysia</title>
+<meta name="description" content="GrowthLoop plans, runs and optimises your ads on Meta, TikTok and Google. More leads and sales for every ringgit. Get a free marketing health check of your social presence.">
+<meta property="og:title" content="GrowthLoop | Spend smarter. Grow on repeat.">
+<meta property="og:description" content="Performance marketing for Malaysian brands: Meta, TikTok and Google ads that keep getting better.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="growthloop-profile-picture.png">
+<link rel="icon" type="image/png" href="growthloop-favicon-512.png">
+<link rel="apple-touch-icon" href="growthloop-favicon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- ===== TRACKING (turn on when ready) =====
+     GA4: replace G-XXXXXXXXXX (2 places) and delete the two lines marked "delete this line".
+     Meta Pixel: replace YOUR_PIXEL_ID (2 places) and delete its two "delete this line" lines. -->
+
+<!-- GA4 START (delete this line)
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+GA4 END (delete this line) -->
+
+<!-- META PIXEL START (delete this line)
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"></noscript>
+META PIXEL END (delete this line) -->
+
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#0F1115}
+
+/* ---------- BRAND SETTINGS: change colours here ---------- */
+.gl{
+  --gl-accent:#C6F432;   /* lime highlight */
+  --gl-ink:#0F1115;      /* dark background */
+  --gl-ink-2:#181B21;    /* dark cards */
+  --gl-line:#2A2E36;     /* dark borders */
+  --gl-paper:#F6F5F0;    /* light background */
+  --gl-muted:#B4BAC4;    /* grey text on dark */
+  --gl-muted-2:#4A4F58;  /* grey text on light */
+}
+
+/* ---------- Base (scoped so it won't clash with your theme) ---------- */
+.gl{background:var(--gl-ink);color:var(--gl-paper);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+.gl *{box-sizing:border-box}
+.gl h1,.gl h2,.gl h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;color:inherit;letter-spacing:-0.02em;line-height:1.08}
+.gl p{margin:0}
+.gl a{color:inherit;text-decoration:none}
+.gl a:hover{opacity:.85}
+.gl-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.gl-section{padding:104px 0}
+.gl-light{background:var(--gl-paper);color:var(--gl-ink)}
+.gl-dark2{background:var(--gl-ink-2)}
+.gl-eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gl-accent);margin-bottom:14px}
+.gl-light .gl-eyebrow{color:var(--gl-muted-2)}
+.gl-h2{font-size:clamp(34px,4vw,52px)}
+.gl-lead{font-size:17px;color:var(--gl-muted);max-width:420px}
+.gl-light .gl-lead{color:var(--gl-muted-2)}
+.gl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.gl-head > div{max-width:660px}
+.gl-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.gl-grid-4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* Buttons */
+.gl-btn{display:inline-block;background:var(--gl-accent);color:var(--gl-ink)!important;font-weight:600;padding:16px 26px;border-radius:999px;border:0;cursor:pointer;font-size:16px}
+.gl-btn-ghost{background:transparent;color:var(--gl-paper)!important;border:1px solid #3A3F48}
+.gl-btn-sm{padding:12px 20px;font-size:15px}
+
+/* Nav */
+.gl-nav{border-bottom:1px solid #262A31;position:sticky;top:0;z-index:50;background:rgba(15,17,21,.92);backdrop-filter:blur(10px)}
+.gl-nav .gl-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+.gl-logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px}
+.gl-menu{display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;color:#C9CDD4}
+
+/* Hero */
+.gl-hero .gl-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:96px;padding-bottom:88px}
+.gl-hero-text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.gl-hero h1{font-size:clamp(44px,6vw,76px);line-height:1.02;letter-spacing:-0.03em}
+.gl-hero-sub{font-size:19px;color:var(--gl-muted);max-width:540px}
+.gl-hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+.gl-small{font-size:14px;color:#8C93A0}
+.gl-loop-box{flex:1 1 380px;display:flex;justify-content:center}
+.gl-loop{position:relative;width:400px;max-width:100%;aspect-ratio:1/1}
+.gl-loop svg{position:absolute;inset:0;width:100%;height:100%}
+.gl-loop-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;text-align:center;line-height:1.1}
+.gl-pill{position:absolute;background:var(--gl-ink-2);border:1px solid var(--gl-line);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+.gl-pill.p1{top:4%;left:50%;transform:translateX(-50%)}
+.gl-pill.p2{top:50%;right:0;transform:translateY(-50%)}
+.gl-pill.p3{bottom:4%;left:50%;transform:translateX(-50%)}
+.gl-pill.p4{top:50%;left:0;transform:translateY(-50%);background:var(--gl-accent);color:var(--gl-ink);border-color:var(--gl-accent)}
+
+/* Channel strip */
+.gl-strip{border-top:1px solid #262A31;border-bottom:1px solid #262A31}
+.gl-strip .gl-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:28px;padding-bottom:28px;color:#8C93A0;font-size:15px}
+.gl-strip b{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;color:#C9CDD4}
+
+/* Cards */
+.gl-card{border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.gl-card h3{font-size:22px}
+.gl-card p{font-size:16px}
+.gl-card-light{background:#fff;border:1px solid #E3E1DA}
+.gl-card-light p{color:var(--gl-muted-2)}
+.gl-card-num{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:#6B7079}
+.gl-card-dark{background:var(--gl-ink);border:1px solid var(--gl-line);padding:28px}
+.gl-card-dark h3{font-size:20px}
+.gl-card-dark p{color:var(--gl-muted);font-size:15px}
+
+/* Method steps */
+.gl-step{border-top:3px solid var(--gl-accent);padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.gl-step-num{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;color:#3A3F48;line-height:1}
+.gl-step h3{font-size:24px}
+.gl-step p{color:var(--gl-muted)}
+
+/* Why us */
+.gl-why{display:flex;flex-wrap:wrap;gap:56px}
+.gl-why-text{flex:1 1 360px;display:flex;flex-direction:column;gap:18px}
+.gl-why-text p{font-size:17px;color:var(--gl-muted)}
+.gl-why-cards{flex:1 1 520px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* Results */
+.gl-case{border:1px solid var(--gl-line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.gl-case-tag{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8C93A0}
+.gl-case-stat{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;letter-spacing:-0.02em;color:var(--gl-accent);line-height:1.1}
+.gl-case p{color:var(--gl-muted)}
+.gl-case .gl-case-client{color:var(--gl-paper);font-weight:600;font-size:15px}
+.gl-link{font-weight:600;color:var(--gl-accent)!important}
+
+/* Who we work with */
+.gl-who h3{font-size:19px}
+.gl-who .gl-card{padding:24px;gap:8px;border-radius:16px}
+.gl-who .gl-card p{font-size:15px}
+
+/* FAQ */
+.gl-faq{max-width:880px}
+.gl-faq details{border-bottom:1px solid var(--gl-line);padding:22px 0}
+.gl-faq summary{cursor:pointer;list-style:none;font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.gl-faq summary::-webkit-details-marker{display:none}
+.gl-faq summary span{color:var(--gl-accent);font-size:24px;line-height:1}
+.gl-faq details[open] summary span{transform:rotate(45deg)}
+.gl-faq details p{color:var(--gl-muted);padding-top:12px}
+
+/* Contact */
+.gl-contact{background:var(--gl-accent);color:var(--gl-ink)}
+.gl-contact .gl-wrap{display:flex;flex-wrap:wrap;gap:56px;padding-top:96px;padding-bottom:96px}
+.gl-contact-text{flex:1 1 420px;display:flex;flex-direction:column;gap:20px}
+.gl-contact h2{font-size:clamp(36px,4.4vw,56px);line-height:1.04;letter-spacing:-0.03em}
+.gl-contact-text p{font-size:18px;max-width:460px}
+.gl-form{flex:1 1 440px;background:var(--gl-ink);color:var(--gl-paper);border-radius:24px;padding:32px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.gl-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.gl-form input,.gl-form select,.gl-form textarea{font:inherit;background:var(--gl-ink-2);border:1px solid #3A3F48;border-radius:10px;padding:13px;color:var(--gl-paper);width:100%}
+.gl-full{grid-column:1/-1}
+
+/* Footer */
+.gl-footer .gl-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-top:48px;padding-bottom:48px;font-size:14px;color:#8C93A0}
+.gl-footer-links{display:flex;flex-wrap:wrap;gap:24px}
+
+@media (max-width:700px){
+  .gl-section{padding:72px 0}
+  .gl-menu a:not(.gl-btn){display:none} /* hide text links on phones; keep CTA */
+}
+
+/* Form states */
+.gl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gl-form-msg{grid-column:1/-1;font-size:15px;margin:0;min-height:1.4em}
+.gl-form-msg.ok{color:var(--gl-accent)}
+.gl-form-msg.err{color:#FF8A8A}
+.gl-form button[disabled]{opacity:.6;cursor:wait}
+.gl-form input:focus,.gl-form select:focus,.gl-form textarea:focus{outline:2px solid var(--gl-accent);outline-offset:1px}
+.gl-contact a{text-decoration:underline}
+
+/* Health check */
+.gl-hc{background:var(--gl-ink-2);scroll-margin-top:80px}
+.gl-hc .gl-wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.gl-hc-main{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.gl-hc-main > p{font-size:18px;color:var(--gl-muted);max-width:620px}
+.gl-hc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gl-hc-item{background:var(--gl-ink);border:1px solid var(--gl-line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.gl-hc-item h3{font-size:18px}
+.gl-hc-item p{font-size:14.5px;color:var(--gl-muted);line-height:1.55}
+.gl-hc-get{display:flex;flex-wrap:wrap;gap:10px}
+.gl-hc-get span{border:1px solid #3A3F48;border-radius:999px;padding:8px 14px;font-size:14px;color:#C9CDD4}
+.gl-score{flex:1 1 340px;max-width:420px;background:var(--gl-paper);color:var(--gl-ink);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.gl-score-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.gl-score-label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gl-muted-2)}
+.gl-score-big{font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;line-height:1;letter-spacing:-0.03em}
+.gl-score-big small{font-size:20px;color:var(--gl-muted-2)}
+.gl-score-tag{background:var(--gl-ink);color:var(--gl-accent);font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.gl-bar{display:flex;flex-direction:column;gap:6px}
+.gl-bar-row{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+.gl-bar-track{height:8px;background:#E3E1DA;border-radius:999px;overflow:hidden}
+.gl-bar-fill{height:100%;background:var(--gl-ink);border-radius:999px}
+.gl-bar-fill.low{background:#E0662D}
+.gl-score-fix{border-top:1px solid #E3E1DA;padding-top:16px;font-size:14px;color:var(--gl-muted-2)}
+.gl-score-fix strong{color:var(--gl-ink)}
+
+/* Form: choice + service chips */
+.gl-choice,.gl-checks-wrap{grid-column:1/-1;border:0;padding:0;margin:0;min-width:0}
+.gl-choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.gl-choice legend,.gl-checks-wrap legend{font-size:14px;font-weight:500;margin-bottom:8px;padding:0}
+.gl-form .gl-choice label{position:relative;border:1px solid #3A3F48;border-radius:14px;padding:14px 14px 14px 44px;cursor:pointer;gap:2px;font-weight:400}
+.gl-choice label strong{font-size:15px}
+.gl-choice label span{font-size:13px;color:var(--gl-muted)}
+.gl-form .gl-choice input{position:absolute;left:16px;top:17px;width:18px;height:18px;margin:0;padding:0;accent-color:var(--gl-accent)}
+.gl-choice label:has(input:checked){border-color:var(--gl-accent);background:rgba(198,244,50,.08)}
+.gl-checks{display:flex;flex-wrap:wrap;gap:8px}
+.gl-form label.gl-chip{flex-direction:row;align-items:center;gap:8px;border:1px solid #3A3F48;border-radius:999px;padding:9px 14px;cursor:pointer}
+.gl-form .gl-chip input{width:16px;height:16px;margin:0;padding:0;accent-color:var(--gl-accent)}
+.gl-chip:has(input:checked){border-color:var(--gl-accent)}
+.gl-contact-opts{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:17px;max-width:480px}
+[hidden]{display:none!important}
+.gl-btn-quiet{background:transparent;color:#C9CDD4!important;border:1px solid #3A3F48;font-weight:500}
+.gl-btn-quiet:hover{border-color:#8C93A0;color:#F6F5F0!important;opacity:1}
+@media (max-width:480px){.gl-menu .gl-btn-quiet{display:none}}
+@media (max-width:1100px){.gl-menu{gap:20px}}
+@media (max-width:480px){.gl-menu .gl-btn-sm{padding:10px 14px;font-size:14px}.gl-logo{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="gl">
+
+  <!-- ========== NAV ========== -->
+    <header class="gl-nav">
+    <div class="gl-wrap">
+      <a href="#top" class="gl-logo">
+        <svg width="34" height="34" viewBox="0 0 140 140" aria-hidden="true" fill="none" stroke="#C6F432" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M70 76 H104 A40 40 0 1 1 64 36 Q88 36 107 15"/><path d="M94 15 H107 V28"/></svg>
+        GrowthLoop
+      </a>
+      <nav class="gl-menu">
+        <a href="services.html">Services</a>
+        <a href="#health-check">Health check</a>
+        <a href="#method">How we work</a>
+        <a href="#work">Results</a>
+        <a href="#faq">FAQ</a>
+        <a href="contact.html" class="gl-btn gl-btn-sm gl-btn-quiet">Contact us</a>
+        <a href="#health-check" class="gl-btn gl-btn-sm">Free health check</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section id="top" class="gl-hero">
+    <div class="gl-wrap">
+      <div class="gl-hero-text">
+        <p class="gl-eyebrow" style="margin:0">Performance marketing agency &middot; Malaysia</p>
+        <h1>Spend smarter.<br>Grow on repeat.</h1>
+        <p class="gl-hero-sub">GrowthLoop plans, runs and optimises your ads on Meta, TikTok and Google, then turns every result into a sharper next campaign. Less guesswork, more leads and sales for every ringgit.</p>
+        <div class="gl-hero-btns">
+          <a href="#contact" class="gl-btn">Get a free marketing health check</a>
+          <a href="contact.html" class="gl-btn gl-btn-ghost">Contact us</a>
+        </div>
+        <p class="gl-small">Free &middot; No obligation &middot; Based on your social pages and ads</p>
+      </div>
+      <div class="gl-loop-box">
+        <div class="gl-loop">
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="140" fill="none" stroke="#2A2E36" stroke-width="2"/>
+            <circle cx="200" cy="200" r="140" fill="none" stroke="#C6F432" stroke-width="3" stroke-dasharray="660 220" stroke-linecap="round" transform="rotate(-90 200 200)"/>
+            <circle cx="200" cy="200" r="70" fill="#181B21"/>
+          </svg>
+          <p class="gl-loop-center">The<br>Loop</p>
+          <span class="gl-pill p1">01 Check</span>
+          <span class="gl-pill p2">02 Launch</span>
+          <span class="gl-pill p3">03 Learn</span>
+          <span class="gl-pill p4">04 Scale</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHANNEL STRIP ========== -->
+  <section class="gl-strip">
+    <div class="gl-wrap">
+      <span>Channels we run every day</span>
+      <b>Meta</b><b>TikTok</b><b>Google Search</b><b>YouTube</b><b>Instagram</b>
+    </div>
+  </section>
+
+
+  <!-- ========== FREE MARKETING HEALTH CHECK ========== -->
+  <section id="health-check" class="gl-section gl-hc">
+    <div class="gl-wrap">
+      <div class="gl-hc-main">
+        <div>
+          <p class="gl-eyebrow">Free marketing health check</p>
+          <h2 class="gl-h2">How healthy is your social presence?</h2>
+        </div>
+        <p>Before you spend another ringgit on ads, find out what your pages are really saying to customers. We review your social presence end to end and score it, for free.</p>
+        <div class="gl-hc-grid">
+          <div class="gl-hc-item"><h3>First impression</h3><p>Bio, profile, branding, highlights and links: would a new visitor trust you in 5 seconds?</p></div>
+          <div class="gl-hc-item"><h3>Content consistency</h3><p>How often you post, which formats you use, and whether your feed looks like one brand.</p></div>
+          <div class="gl-hc-item"><h3>Engagement quality</h3><p>Real comments, shares and saves, plus how quickly you reply to customers.</p></div>
+          <div class="gl-hc-item"><h3>Audience fit</h3><p>Are the people following you the people who actually buy from you?</p></div>
+          <div class="gl-hc-item"><h3>Ads &amp; spend</h3><p>If you run ads: structure, creatives and where budget is leaking.</p></div>
+          <div class="gl-hc-item"><h3>Path to purchase</h3><p>How easily a follower becomes a lead: WhatsApp, booking, website and tracking.</p></div>
+        </div>
+        <div>
+          <p style="font-size:15px;font-weight:600;margin-bottom:10px">What you get</p>
+          <div class="gl-hc-get"><span>Health scorecard</span><span>Your top 3 fixes</span><span>Competitor snapshot</span><span>Walkthrough call</span></div>
+        </div>
+        <div class="gl-hero-btns">
+          <a href="#contact" class="gl-btn">Get my free health check</a>
+        </div>
+      </div>
+
+      <div class="gl-score" role="img" aria-label="Example health scorecard showing an overall score of 64 out of 100">
+        <div class="gl-score-top">
+          <div>
+            <p class="gl-score-label">Example scorecard</p>
+            <p class="gl-score-big">64<small>/100</small></p>
+          </div>
+          <span class="gl-score-tag">Sample report</span>
+        </div>
+        <div class="gl-bar"><div class="gl-bar-row"><span>First impression</span><span>8/10</span></div><div class="gl-bar-track"><div class="gl-bar-fill" style="width:80%"></div></div></div>
+        <div class="gl-bar"><div class="gl-bar-row"><span>Content consistency</span><span>5/10</span></div><div class="gl-bar-track"><div class="gl-bar-fill" style="width:50%"></div></div></div>
+        <div class="gl-bar"><div class="gl-bar-row"><span>Engagement quality</span><span>7/10</span></div><div class="gl-bar-track"><div class="gl-bar-fill" style="width:70%"></div></div></div>
+        <div class="gl-bar"><div class="gl-bar-row"><span>Audience fit</span><span>6/10</span></div><div class="gl-bar-track"><div class="gl-bar-fill" style="width:60%"></div></div></div>
+        <div class="gl-bar"><div class="gl-bar-row"><span>Ads &amp; spend</span><span>4/10</span></div><div class="gl-bar-track"><div class="gl-bar-fill low" style="width:40%"></div></div></div>
+        <div class="gl-bar"><div class="gl-bar-row"><span>Path to purchase</span><span>3/10</span></div><div class="gl-bar-track"><div class="gl-bar-fill low" style="width:30%"></div></div></div>
+        <p class="gl-score-fix"><strong>Top fix:</strong> Add a WhatsApp button and booking link to your bio. Followers are interested, but there's no easy next step.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services" class="gl-section gl-light">
+    <div class="gl-wrap">
+      <div class="gl-head">
+        <div>
+          <p class="gl-eyebrow">What we do</p>
+          <h2 class="gl-h2">Everything your growth needs, under one roof.</h2>
+        </div>
+        <p class="gl-lead">Start with one service or hand us the whole funnel. Either way, one team owns the result.</p>
+      </div>
+      <div class="gl-grid">
+        <div class="gl-card gl-card-light"><p class="gl-card-num">01</p><h3>Paid social</h3><p>Meta and TikTok campaigns built for leads and sales: audience strategy, instant forms, catalogue and retargeting.</p></div>
+        <div class="gl-card gl-card-light"><p class="gl-card-num">02</p><h3>Search &amp; Google Ads</h3><p>Capture people already searching for you, with brand, generic and competitor keyword plans that control your CPC.</p></div>
+        <div class="gl-card gl-card-light"><p class="gl-card-num">03</p><h3>Social media management</h3><p>Content calendars, community replies and monthly planning that keep your pages active and on-brand.</p></div>
+        <div class="gl-card gl-card-light"><p class="gl-card-num">04</p><h3>Creative &amp; content</h3><p>Ad-ready static, carousel and short-form video, designed for the first three seconds and the scroll.</p></div>
+        <div class="gl-card gl-card-light"><p class="gl-card-num">05</p><h3>KOL &amp; influencer</h3><p>The right creators for your audience, plus whitelisted Partnership Ads to stretch their reach further.</p></div>
+        <div class="gl-card gl-card-light"><p class="gl-card-num">06</p><h3>Tracking &amp; reporting</h3><p>Pixel, Conversions API and GA4 set up properly, so every ringgit is measured and reported clearly.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== METHOD ========== -->
+  <section id="method" class="gl-section">
+    <div class="gl-wrap">
+      <div class="gl-head">
+        <div>
+          <p class="gl-eyebrow">The GrowthLoop method</p>
+          <h2 class="gl-h2">Every campaign makes the next one better.</h2>
+        </div>
+      </div>
+      <div class="gl-grid gl-grid-4">
+        <div class="gl-step"><p class="gl-step-num">01</p><h3>Health check</h3><p>We review your social pages, ad accounts and tracking to find quick wins and wasted spend.</p></div>
+        <div class="gl-step"><p class="gl-step-num">02</p><h3>Launch</h3><p>A clear media plan with KPIs, budgets and creatives, live within your agreed timeline.</p></div>
+        <div class="gl-step"><p class="gl-step-num">03</p><h3>Learn</h3><p>Weekly optimisation and structured A/B tests on audiences, creatives and offers.</p></div>
+        <div class="gl-step"><p class="gl-step-num">04</p><h3>Scale</h3><p>We move budget to what wins, then loop the learnings into your next campaign.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY US ========== -->
+  <section class="gl-section gl-dark2">
+    <div class="gl-wrap gl-why">
+      <div class="gl-why-text">
+        <p class="gl-eyebrow" style="margin:0">Why GrowthLoop</p>
+        <h2 class="gl-h2" style="font-size:clamp(34px,4vw,48px)">Senior hands on your account. Not just on the pitch.</h2>
+        <p>We're a lean, performance-first team. The people who plan your strategy are the same people inside your ad accounts every week.</p>
+      </div>
+      <div class="gl-why-cards">
+        <div class="gl-card gl-card-dark"><h3>Numbers first</h3><p>We agree on the KPI before we spend: CPL, ROAS or cost per sale, benchmarked against your industry.</p></div>
+        <div class="gl-card gl-card-dark"><h3>Reports you can read</h3><p>Plain-language summaries: what worked, what didn't, and what we're testing next.</p></div>
+        <div class="gl-card gl-card-dark"><h3>One-stop team</h3><p>Media, creative and KOLs planned together, so your message is consistent everywhere.</p></div>
+        <div class="gl-card gl-card-dark"><h3>Built for Malaysia</h3><p>We plan around local peaks like Raya, Merdeka and 11.11, in English, BM and Mandarin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RESULTS (replace placeholders with real numbers) ========== -->
+  <section id="work" class="gl-section">
+    <div class="gl-wrap">
+      <div class="gl-head">
+        <div>
+          <p class="gl-eyebrow">Results</p>
+          <h2 class="gl-h2">Proof, not promises.</h2>
+        </div>
+        <a href="contact.html" class="gl-link">Want results like these? Let's talk &rarr;</a>
+      </div>
+      <div class="gl-grid">
+        <div class="gl-case"><p class="gl-case-tag">[INDUSTRY] &middot; Lead generation</p><p class="gl-case-stat">[RM XX CPL]</p><p>[One line on the challenge and what you did.]</p><p class="gl-case-client">[CLIENT NAME]</p></div>
+        <div class="gl-case"><p class="gl-case-tag">[INDUSTRY] &middot; E-commerce</p><p class="gl-case-stat">[X.X ROAS]</p><p>[One line on the challenge and what you did.]</p><p class="gl-case-client">[CLIENT NAME]</p></div>
+        <div class="gl-case"><p class="gl-case-tag">[INDUSTRY] &middot; Awareness</p><p class="gl-case-stat">[X.XM REACH]</p><p>[One line on the challenge and what you did.]</p><p class="gl-case-client">[CLIENT NAME]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHO WE WORK WITH ========== -->
+  <section class="gl-section gl-light gl-who" style="padding:88px 0">
+    <div class="gl-wrap">
+      <h2 class="gl-h2" style="font-size:clamp(30px,3.4vw,42px);margin-bottom:36px">Who we work with</h2>
+      <div class="gl-grid gl-grid-4">
+        <div class="gl-card gl-card-light"><h3>SMEs &amp; local businesses</h3><p>Ready to move beyond boosting posts to a real ad engine.</p></div>
+        <div class="gl-card gl-card-light"><h3>F&amp;B &amp; hospitality</h3><p>Bookings, walk-ins and launches that fill seats and rooms.</p></div>
+        <div class="gl-card gl-card-light"><h3>Retail &amp; lifestyle brands</h3><p>E-commerce sales, store traffic and seasonal campaigns.</p></div>
+        <div class="gl-card gl-card-light"><h3>Automotive &amp; high-ticket</h3><p>Qualified leads and test drives, not just cheap form fills.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section id="faq" class="gl-section">
+    <div class="gl-wrap gl-faq">
+      <h2 class="gl-h2" style="font-size:clamp(34px,4vw,48px);margin-bottom:32px">Questions, answered.</h2>
+      <details><summary>What does the free health check cover?<span aria-hidden="true">+</span></summary><p>We review your social pages (profile, content, engagement and audience), your ads if you run any, and how easily a follower can become a customer. You get a scorecard and your top three fixes.</p></details>
+      <details><summary>Do I need to be running ads to get one?<span aria-hidden="true">+</span></summary><p>No. Many businesses start with organic social only. We'll check what you have and show you where paid media could help.</p></details>
+      <details><summary>What is the minimum ad budget you work with?<span aria-hidden="true">+</span></summary><p>[YOUR MINIMUM, e.g. RM3,000 a month in media spend, excluding management fee.]</p></details>
+      <details><summary>How do you charge?<span aria-hidden="true">+</span></summary><p>[YOUR PRICING MODEL, e.g. a fixed monthly retainer or a % of ad spend.]</p></details>
+      <details><summary>How soon will I see results?<span aria-hidden="true">+</span></summary><p>Most campaigns exit the learning phase within 1&ndash;2 weeks. We share early signals in week one and a full read after the first month.</p></details>
+      <details><summary>Do I keep access to my ad accounts?<span aria-hidden="true">+</span></summary><p>Always. Your ad accounts, pixel and data stay in your name. We work inside them as partners.</p></details>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="gl-contact">
+    <div class="gl-wrap">
+      <div class="gl-contact-text">
+        <h2>Get your free marketing health check.</h2>
+        <p>Share your social pages and tell us about your goals. We'll send back a scorecard of your social presence and the three things to fix first. Free, with no obligation.</p>
+        <p style="font-size:16px">Already know what you need? <a href="contact.html" style="font-weight:600">Contact us for a quote &rarr;</a></p>
+      </div>
+
+      <!-- ENQUIRY FORM: sends to your Google Sheet.
+           Paste your Google Apps Script URL into FORM_ENDPOINT near the bottom of this file. -->
+      <form class="gl-form" id="gl-form" novalidate>
+        <input type="hidden" name="type" value="Health check">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Company<input type="text" name="company" autocomplete="organization"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" placeholder="+60" required></label>
+        <label class="gl-full">Your social page links<input type="text" name="social" placeholder="e.g. instagram.com/yourbrand, facebook.com/yourbrand, TikTok, website" required></label>
+        <label class="gl-full">Monthly ad budget
+          <select name="budget">
+            <option>Not running ads yet</option>
+            <option>Below RM3,000</option>
+            <option>RM3,000 &ndash; RM10,000</option>
+            <option>RM10,000 &ndash; RM30,000</option>
+            <option>Above RM30,000</option>
+          </select>
+        </label>
+        <label class="gl-full">What would you like to improve?<textarea name="message" rows="3"></textarea></label>
+        <!-- hidden: spam trap + ad tracking info (filled in automatically) -->
+        <input class="gl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="page">
+        <button type="submit" class="gl-btn gl-full">Get my free health check</button>
+        <p class="gl-form-msg gl-full" id="gl-form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="gl-footer">
+    <div class="gl-wrap">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#F6F5F0">GrowthLoop</span>
+        <span>Spend smarter. Grow on repeat.</span>
+      </div>
+      <div class="gl-footer-links">
+        <a href="services.html">Services</a><a href="#health-check">Health check</a><a href="#method">How we work</a><a href="#work">Results</a><a href="contact.html">Contact</a>
+        <a href="[INSTAGRAM URL]">Instagram</a><a href="[LINKEDIN URL]">LinkedIn</a>
+      </div>
+      <span>&copy; <span id="gl-year">2026</span> GrowthLoop [SDN BHD / REG. NO.]</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+/* ===== FORM SETTINGS ===== */
+const FORM_ENDPOINT = 'PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE'; // from Google Apps Script > Deploy > Web app URL
+
+(function(){
+  const form = document.getElementById('gl-form');
+  const msg = document.getElementById('gl-form-msg');
+  const yr = document.getElementById('gl-year'); if (yr) yr.textContent = new Date().getFullYear();
+
+  // Fill hidden ad-tracking fields from the page URL (e.g. ?utm_source=meta)
+  const params = new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => {
+    const v = params.get(k) || sessionStorage.getItem(k) || '';
+    if (params.get(k)) sessionStorage.setItem(k, params.get(k));
+    form.elements[k].value = v;
+  });
+  form.elements.page.value = location.href;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.className = 'gl-form-msg gl-full';
+    if (form.elements.website.value) return; // bot
+    const social = form.elements.social.value.trim(), name = form.elements.name.value.trim(), email = form.elements.email.value.trim(), phone = form.elements.phone.value.trim();
+    if (!name || !phone || !social || !/^\S+@\S+\.\S+$/.test(email)) {
+      msg.textContent = 'Please fill in your name, a valid email, your WhatsApp number and at least one social page link.';
+      msg.classList.add('err'); return;
+    }
+    if (FORM_ENDPOINT.indexOf('http') !== 0) {
+      msg.textContent = 'Form not connected yet: add your Google Script URL (see setup guide).';
+      msg.classList.add('err'); return;
+    }
+    const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) });
+      msg.textContent = "Thanks! We've got your details and will WhatsApp you to confirm your health check.";
+      msg.classList.add('ok'); form.reset();
+      if (window.fbq) fbq('track', 'Lead');
+      if (window.gtag) gtag('event', 'generate_lead');
+    } catch (err) {
+      msg.textContent = 'Something went wrong. Please WhatsApp us instead.';
+      msg.classList.add('err');
+    }
+    btn.disabled = false; btn.textContent = 'Get my free health check';
+  });
+})();
+</script>
+</body>
+</html>
