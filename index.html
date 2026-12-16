@@ -124,6 +124,10 @@ body{margin:0;background:#0F1115}
 .gl-marquee:hover .gl-marquee-track{animation-play-state:paused}
 @keyframes gl-scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.gl-marquee-track{animation:none}}
+  /* Platforms strip: headline on top, logos below */
+.gl-strip-stack .gl-wrap{flex-direction:column;align-items:center;text-align:center;gap:28px;padding-top:56px;padding-bottom:56px}
+.gl-strip-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,32px);letter-spacing:-0.02em;color:#F6F5F0}
+.gl-strip-stack .gl-marquee{flex:none;width:100%}
 
 /* Cards */
 .gl-card{border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px}
@@ -298,23 +302,23 @@ body{margin:0;background:#0F1115}
     </div>
   </section>
 
-  <!-- ========== CHANNEL STRIP (scrolling logos) ========== -->
-  <section class="gl-strip">
+   <!-- ========== PLATFORMS (scrolling logos) ========== -->
+  <section class="gl-strip gl-strip-stack">
     <div class="gl-wrap">
-      <span>Channels we run every day</span>
+      <p class="gl-strip-title">Platforms we grow brands on</p>
       <div class="gl-marquee">
         <div class="gl-marquee-track">
           <div class="gl-marquee-group">
+            <img src="logo-meta.png" alt="Meta">
             <img src="logo-facebook.png" alt="Facebook">
-            <img src="logo-meta.png" alt="Meta">   
             <img src="logo-tiktok.png" alt="TikTok">
             <img src="logo-google.png" alt="Google">
             <img src="logo-youtube.png" alt="YouTube">
             <img src="logo-instagram.png" alt="Instagram">
           </div>
           <div class="gl-marquee-group" aria-hidden="true">
+            <img src="logo-meta.png" alt="">
             <img src="logo-facebook.png" alt="">
-            <img src="logo-meta.png" alt="">    
             <img src="logo-tiktok.png" alt="">
             <img src="logo-google.png" alt="">
             <img src="logo-youtube.png" alt="">
@@ -324,6 +328,7 @@ body{margin:0;background:#0F1115}
       </div>
     </div>
   </section>
+    
 
 
   <!-- ========== FREE MARKETING HEALTH CHECK ========== -->
