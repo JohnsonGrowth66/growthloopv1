@@ -248,6 +248,30 @@ body{margin:0;background:#0F1115}
 @media (max-width:480px){.gl-menu .gl-btn-quiet{display:none}}
 @media (max-width:1100px){.gl-menu{gap:20px}}
 @media (max-width:480px){.gl-menu .gl-btn-sm{padding:10px 14px;font-size:14px}.gl-logo{font-size:20px}}
+/* ===== Hero scroll scene ===== */
+.gl{overflow-x:clip} /* lets the banner and top bar stay in place while scrolling */
+.gl-hero{position:relative}
+.gl-loop-box{flex-direction:column;align-items:center;gap:22px}
+.gl-loop-cap{min-height:3.3em;max-width:360px;text-align:center;font-size:16px;line-height:1.6;color:var(--gl-muted)}
+.gl-loop-cap strong{color:var(--gl-paper)}
+.gl-pill{transition:background .35s,color .35s,border-color .35s}
+.gl-scene.is-anim .gl-pill.p4{background:var(--gl-ink-2);color:var(--gl-paper);border-color:var(--gl-line)}
+.gl-scene.is-anim .gl-pill.done{border-color:var(--gl-accent)}
+.gl-scene.is-anim .gl-pill.on{background:var(--gl-accent);color:var(--gl-ink);border-color:var(--gl-accent)}
+.gl-scene.is-pinned{height:260vh}
+.gl-scene.is-pinned .gl-hero{position:sticky;top:var(--gl-nav-h,90px);min-height:calc(100vh - var(--gl-nav-h,90px));display:flex;align-items:center}
+.gl-scene.is-pinned .gl-hero > .gl-wrap{width:100%;padding-top:40px;padding-bottom:56px}
+.gl-scroll-hint{display:none}
+.gl-scene.is-pinned .gl-scroll-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C93A0;transition:opacity .3s}
+.gl-scroll-hint span{font-size:18px;animation:gl-bob 1.6s ease-in-out infinite}
+@keyframes gl-bob{50%{transform:translateY(6px)}}
+.gl-hero-text > *{animation:gl-rise .7s cubic-bezier(.2,.7,.2,1) both}
+.gl-hero-text > *:nth-child(2){animation-delay:.08s}
+.gl-hero-text > *:nth-child(3){animation-delay:.16s}
+.gl-hero-text > *:nth-child(4){animation-delay:.24s}
+.gl-hero-text > *:nth-child(5){animation-delay:.32s}
+@keyframes gl-rise{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.gl-hero-text > *,.gl-scroll-hint span{animation:none}}
 </style>
 </head>
 <body>
@@ -272,7 +296,8 @@ body{margin:0;background:#0F1115}
     </div>
   </header>
 
-  <!-- ========== HERO ========== -->
+   <!-- ========== HERO (scroll scene) ========== -->
+  <div class="gl-scene" id="gl-scene">
   <section id="top" class="gl-hero">
     <div class="gl-wrap">
       <div class="gl-hero-text">
@@ -289,18 +314,21 @@ body{margin:0;background:#0F1115}
         <div class="gl-loop">
           <svg viewBox="0 0 400 400" aria-hidden="true">
             <circle cx="200" cy="200" r="140" fill="none" stroke="#2A2E36" stroke-width="2"/>
-            <circle cx="200" cy="200" r="140" fill="none" stroke="#C6F432" stroke-width="3" stroke-dasharray="660 220" stroke-linecap="round" transform="rotate(-90 200 200)"/>
+            <circle id="gl-ring" cx="200" cy="200" r="140" fill="none" stroke="#C6F432" stroke-width="3" stroke-linecap="round" transform="rotate(-90 200 200)"/>
             <circle cx="200" cy="200" r="70" fill="#181B21"/>
           </svg>
-          <p class="gl-loop-center">The<br>Loop</p>
+          <p class="gl-loop-center" id="gl-loop-center">The<br>Loop</p>
           <span class="gl-pill p1">01 Check</span>
           <span class="gl-pill p2">02 Launch</span>
           <span class="gl-pill p3">03 Learn</span>
           <span class="gl-pill p4">04 Scale</span>
         </div>
+        <p class="gl-loop-cap" id="gl-loop-cap">Check, launch, learn, scale: every campaign makes the next one better.</p>
       </div>
     </div>
+    <div class="gl-scroll-hint" aria-hidden="true">Scroll<span>&darr;</span></div>
   </section>
+  </div>
 
    <!-- ========== PLATFORMS (scrolling logos) ========== -->
   <section class="gl-strip gl-strip-stack">
@@ -574,6 +602,61 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLovLl6nPu4-kEgo
     }
     btn.disabled = false; btn.textContent = 'Get my free health check';
   });
+})();
+</script>
+<script>
+/* ===== Hero scroll scene: the loop draws as visitors scroll ===== */
+(function(){
+  const scene = document.getElementById('gl-scene'); if (!scene) return;
+  const hero = scene.querySelector('.gl-hero'), wrap = hero.querySelector('.gl-wrap');
+  const ring = document.getElementById('gl-ring'), cap = document.getElementById('gl-loop-cap');
+  const center = document.getElementById('gl-loop-center'), hint = scene.querySelector('.gl-scroll-hint');
+  const pills = Array.from(scene.querySelectorAll('.gl-pill')), nav = document.querySelector('.gl-nav');
+  const steps = [
+    { name: 'Check',  text: '<strong>01 Check:</strong> we review your social pages, ads and tracking.' },
+    { name: 'Launch', text: '<strong>02 Launch:</strong> a clear plan with KPIs, budgets and creatives goes live.' },
+    { name: 'Learn',  text: '<strong>03 Learn:</strong> weekly tests show what works and what doesn\'t.' },
+    { name: 'Scale',  text: '<strong>04 Scale:</strong> budget moves to the winners, and the loop starts again.' }
+  ];
+  const C = 2 * Math.PI * 140;
+  ring.style.strokeDasharray = C;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return; // keep the static banner for visitors who turn off motion
+  scene.classList.add('is-anim');
+  let pinned = false, lastStep = -1, played = false;
+ 
+  function render(f) { // f = how much of the loop is drawn, 0 to 1
+    f = Math.min(1, Math.max(0, f));
+    ring.style.strokeDashoffset = C * (1 - f);
+    const i = Math.min(3, Math.floor(f * 4 + 0.0001));
+    pills.forEach((el, k) => { el.classList.toggle('on', k === i); el.classList.toggle('done', k < i); });
+    if (i !== lastStep) { cap.innerHTML = steps[i].text; center.textContent = steps[i].name; lastStep = i; }
+  }
+  function onScroll() {
+    if (!pinned) return;
+    const navH = nav ? nav.offsetHeight : 0;
+    const travel = scene.offsetHeight - hero.offsetHeight;
+    const p = (navH - scene.getBoundingClientRect().top) / travel;
+    render(p / 0.85);
+    if (hint) hint.style.opacity = p > 0.04 ? 0 : 1;
+  }
+  function autoplay() { // phones and short screens: play once when the banner is seen
+    if (played) return; played = true;
+    const t0 = performance.now();
+    (function tick(t) { const f = (t - t0) / 5000; render(f); if (f < 1) requestAnimationFrame(tick); })(t0);
+  }
+  function setup() {
+    const navH = nav ? nav.offsetHeight : 0;
+    scene.style.setProperty('--gl-nav-h', navH + 'px');
+    scene.classList.add('is-pinned');
+    pinned = window.innerWidth >= 900 && wrap.offsetHeight <= window.innerHeight - navH;
+    scene.classList.toggle('is-pinned', pinned);
+    if (pinned) onScroll(); else if (!played) render(0);
+  }
+  setup();
+  if (!pinned) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { autoplay(); o.disconnect(); } }, { threshold: 0.4 }).observe(hero);
+  window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+  window.addEventListener('resize', setup);
 })();
 </script>
 </body>
