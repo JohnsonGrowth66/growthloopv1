@@ -250,8 +250,10 @@ body{margin:0;background:#0F1115}
 @media (max-width:480px){.gl-menu .gl-btn-sm{padding:10px 14px;font-size:14px}.gl-logo{font-size:20px}}
 /* ===== Hero scroll scene ===== */
 .gl{overflow-x:clip} /* lets the banner and top bar stay in place while scrolling */
-.gl-hero{position:relative}
-.gl-loop-box{flex-direction:column;align-items:center;gap:22px}
+.gl-hero{position:relative;isolation:isolate;overflow:hidden}
+.gl-hero > .gl-wrap,.gl-scroll-hint{position:relative;z-index:1}
+.gl-loop-box{flex-direction:column;align-items:center;gap:22px;min-width:0}
+.gl-loop{width:min(400px,100%)}
 .gl-loop-cap{min-height:3.3em;max-width:360px;text-align:center;font-size:16px;line-height:1.6;color:var(--gl-muted)}
 .gl-loop-cap strong{color:var(--gl-paper)}
 .gl-pill{transition:background .35s,color .35s,border-color .35s}
@@ -272,6 +274,13 @@ body{margin:0;background:#0F1115}
 .gl-hero-text > *:nth-child(5){animation-delay:.32s}
 @keyframes gl-rise{from{opacity:0;transform:translateY(18px)}}
 @media (prefers-reduced-motion:reduce){.gl-hero-text > *,.gl-scroll-hint span{animation:none}}
+/* Animated background */
+.gl-hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.gl-bg-grid{position:absolute;inset:-60px 0;background-image:radial-gradient(rgba(246,245,240,.16) 1px,transparent 1.5px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 68% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 65% at 68% 45%,#000 20%,transparent 75%);opacity:.5;will-change:transform,opacity}
+.gl-bg-glow{position:absolute;left:0;top:0;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.20) 0%,rgba(198,244,50,.07) 38%,transparent 68%);transform:translate(55vw,10vh);will-change:transform}
+.gl-bg-chart{position:absolute;left:0;right:0;bottom:0;width:100%;height:40%}
+@media (max-width:700px){.gl-bg-chart{height:16%;opacity:.7}}
+/* ===== END hero scroll scene ===== */
 </style>
 </head>
 <body>
@@ -614,47 +623,6 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLovLl6nPu4-kEgo
   });
 })();
 </script>
-<script>
-/* ===== Hero scroll scene ===== */
-.gl{overflow-x:clip} /* lets the banner and top bar stay in place while scrolling */
-.gl-hero{position:relative;isolation:isolate;overflow:hidden}
-.gl-hero > .gl-wrap,.gl-scroll-hint{position:relative;z-index:1}
-.gl-loop-box{flex-direction:column;align-items:center;gap:22px;min-width:0}
-.gl-loop{width:min(400px,100%)}
-.gl-loop-cap{min-height:3.3em;max-width:360px;text-align:center;font-size:16px;line-height:1.6;color:var(--gl-muted)}
-.gl-loop-cap strong{color:var(--gl-paper)}
-.gl-pill{transition:background .35s,color .35s,border-color .35s}
-.gl-scene.is-anim .gl-pill.p4{background:var(--gl-ink-2);color:var(--gl-paper);border-color:var(--gl-line)}
-.gl-scene.is-anim .gl-pill.done{border-color:var(--gl-accent)}
-.gl-scene.is-anim .gl-pill.on{background:var(--gl-accent);color:var(--gl-ink);border-color:var(--gl-accent)}
-.gl-scene.is-pinned{height:260vh}
-.gl-scene.is-pinned .gl-hero{position:sticky;top:var(--gl-nav-h,90px);min-height:calc(100vh - var(--gl-nav-h,90px));display:flex;align-items:center}
-.gl-scene.is-pinned .gl-hero > .gl-wrap{width:100%;padding-top:40px;padding-bottom:56px}
-.gl-scroll-hint{display:none}
-.gl-scene.is-pinned .gl-scroll-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C93A0;transition:opacity .3s}
-.gl-scroll-hint span{font-size:18px;animation:gl-bob 1.6s ease-in-out infinite}
-@keyframes gl-bob{50%{transform:translateY(6px)}}
-.gl-hero-text > *{animation:gl-rise .7s cubic-bezier(.2,.7,.2,1) both}
-.gl-hero-text > *:nth-child(2){animation-delay:.08s}
-.gl-hero-text > *:nth-child(3){animation-delay:.16s}
-.gl-hero-text > *:nth-child(4){animation-delay:.24s}
-.gl-hero-text > *:nth-child(5){animation-delay:.32s}
-@keyframes gl-rise{from{opacity:0;transform:translateY(18px)}}
-@media (prefers-reduced-motion:reduce){.gl-hero-text > *,.gl-scroll-hint span{animation:none}}
-/* Animated background */
-.gl-hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.gl-bg-grid{position:absolute;inset:-60px 0;background-image:radial-gradient(rgba(246,245,240,.16) 1px,transparent 1.5px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 68% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 65% at 68% 45%,#000 20%,transparent 75%);opacity:.5;will-change:transform,opacity}
-.gl-bg-glow{position:absolute;left:0;top:0;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.20) 0%,rgba(198,244,50,.07) 38%,transparent 68%);transform:translate(55vw,10vh);will-change:transform}
-.gl-bg-chart{position:absolute;left:0;right:0;bottom:0;width:100%;height:40%}
-@media (max-width:700px){.gl-bg-chart{height:16%;opacity:.7}}
-/* ===== END hero scroll scene ===== */
-------------------------------------------------------------------
- 
-PIECE 3 of 3: the animation
-If you already added the earlier version: find  /* ===== Hero scroll scene  and select from the <script> line above it
-   down to its </script>, then paste this over it.
-If not: paste this on the line just ABOVE </body> at the very bottom.
-------------------------------------------------------------------
 <script>
 /* ===== Hero scroll scene: the loop draws as visitors scroll ===== */
 (function(){
