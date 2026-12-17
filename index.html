@@ -123,7 +123,7 @@ body{margin:0;background:#0F1115}
 .gl-marquee img{height:44px;width:auto;display:block}
 .gl-marquee:hover .gl-marquee-track{animation-play-state:paused}
 @keyframes gl-scroll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.gl-marquee-track{animation:none}}
+@media (prefers-reduced-motion:reduce){.gl-hero-text > *,.gl-scroll-hint span{animation:none}}
   /* Platforms strip: headline on top, logos below */
 .gl-strip-stack .gl-wrap{flex-direction:column;align-items:center;text-align:center;gap:28px;padding-top:56px;padding-bottom:56px}
 .gl-strip-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,32px);letter-spacing:-0.02em;color:#F6F5F0}
@@ -296,9 +296,19 @@ body{margin:0;background:#0F1115}
     </div>
   </header>
 
-   <!-- ========== HERO (scroll scene) ========== -->
+  <!-- ========== HERO (scroll scene) ========== -->
   <div class="gl-scene" id="gl-scene">
   <section id="top" class="gl-hero">
+    <div class="gl-hero-bg" aria-hidden="true">
+      <div class="gl-bg-grid"></div>
+      <div class="gl-bg-glow" id="gl-bg-glow"></div>
+      <svg class="gl-bg-chart" viewBox="0 0 1440 300" preserveAspectRatio="none">
+        <defs><linearGradient id="gl-area-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6F432" stop-opacity=".16"/><stop offset="1" stop-color="#C6F432" stop-opacity="0"/></linearGradient><clipPath id="gl-area-clip"><rect id="gl-area-rect" x="0" y="0" width="1440" height="300"/></clipPath></defs>
+        <path id="gl-bg-area" d="M0 280 L120 271 L240 276 L360 255 L480 262 L600 234 L720 243 L840 209 L960 217 L1080 180 L1200 187 L1320 143 L1440 124 L1440 300 L0 300 Z" clip-path="url(#gl-area-clip)" fill="url(#gl-area-fill)"/>
+        <path id="gl-bg-line" d="M0 280 L120 271 L240 276 L360 255 L480 262 L600 234 L720 243 L840 209 L960 217 L1080 180 L1200 187 L1320 143 L1440 124" fill="none" stroke="#C6F432" stroke-opacity=".55" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <circle id="gl-bg-dot" r="5" fill="#C6F432" cx="0" cy="280"/>
+      </svg>
+    </div>
     <div class="gl-wrap">
       <div class="gl-hero-text">
         <p class="gl-eyebrow" style="margin:0">Performance marketing agency &middot; Malaysia</p>
@@ -329,7 +339,7 @@ body{margin:0;background:#0F1115}
     <div class="gl-scroll-hint" aria-hidden="true">Scroll<span>&darr;</span></div>
   </section>
   </div>
-
+  <!-- ========== END HERO (scroll scene) ========== -->
    <!-- ========== PLATFORMS (scrolling logos) ========== -->
   <section class="gl-strip gl-strip-stack">
     <div class="gl-wrap">
@@ -500,7 +510,7 @@ body{margin:0;background:#0F1115}
       <details><summary>What is the minimum ad budget you work with?<span aria-hidden="true">+</span></summary><p>[YOUR MINIMUM, e.g. RM3,000 a month in media spend, excluding management fee.]</p></details>
       <details><summary>How do you charge?<span aria-hidden="true">+</span></summary><p>[YOUR PRICING MODEL, e.g. a fixed monthly retainer or a % of ad spend.]</p></details>
       <details><summary>How soon will I see results?<span aria-hidden="true">+</span></summary><p>Most campaigns exit the learning phase within 1&ndash;2 weeks. We share early signals in week one and a full read after the first month.</p></details>
-      <details><summary>Do I keep access to my ad accounts?<span aria-hidden="true">+</span></summary><p>Always. Your ad accounts, pixel and data stay in your name. We work inside them as partners.</p></details>
+      
     </div>
   </section>
 
@@ -605,6 +615,47 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLovLl6nPu4-kEgo
 })();
 </script>
 <script>
+/* ===== Hero scroll scene ===== */
+.gl{overflow-x:clip} /* lets the banner and top bar stay in place while scrolling */
+.gl-hero{position:relative;isolation:isolate;overflow:hidden}
+.gl-hero > .gl-wrap,.gl-scroll-hint{position:relative;z-index:1}
+.gl-loop-box{flex-direction:column;align-items:center;gap:22px;min-width:0}
+.gl-loop{width:min(400px,100%)}
+.gl-loop-cap{min-height:3.3em;max-width:360px;text-align:center;font-size:16px;line-height:1.6;color:var(--gl-muted)}
+.gl-loop-cap strong{color:var(--gl-paper)}
+.gl-pill{transition:background .35s,color .35s,border-color .35s}
+.gl-scene.is-anim .gl-pill.p4{background:var(--gl-ink-2);color:var(--gl-paper);border-color:var(--gl-line)}
+.gl-scene.is-anim .gl-pill.done{border-color:var(--gl-accent)}
+.gl-scene.is-anim .gl-pill.on{background:var(--gl-accent);color:var(--gl-ink);border-color:var(--gl-accent)}
+.gl-scene.is-pinned{height:260vh}
+.gl-scene.is-pinned .gl-hero{position:sticky;top:var(--gl-nav-h,90px);min-height:calc(100vh - var(--gl-nav-h,90px));display:flex;align-items:center}
+.gl-scene.is-pinned .gl-hero > .gl-wrap{width:100%;padding-top:40px;padding-bottom:56px}
+.gl-scroll-hint{display:none}
+.gl-scene.is-pinned .gl-scroll-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C93A0;transition:opacity .3s}
+.gl-scroll-hint span{font-size:18px;animation:gl-bob 1.6s ease-in-out infinite}
+@keyframes gl-bob{50%{transform:translateY(6px)}}
+.gl-hero-text > *{animation:gl-rise .7s cubic-bezier(.2,.7,.2,1) both}
+.gl-hero-text > *:nth-child(2){animation-delay:.08s}
+.gl-hero-text > *:nth-child(3){animation-delay:.16s}
+.gl-hero-text > *:nth-child(4){animation-delay:.24s}
+.gl-hero-text > *:nth-child(5){animation-delay:.32s}
+@keyframes gl-rise{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.gl-hero-text > *,.gl-scroll-hint span{animation:none}}
+/* Animated background */
+.gl-hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.gl-bg-grid{position:absolute;inset:-60px 0;background-image:radial-gradient(rgba(246,245,240,.16) 1px,transparent 1.5px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 68% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 65% at 68% 45%,#000 20%,transparent 75%);opacity:.5;will-change:transform,opacity}
+.gl-bg-glow{position:absolute;left:0;top:0;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.20) 0%,rgba(198,244,50,.07) 38%,transparent 68%);transform:translate(55vw,10vh);will-change:transform}
+.gl-bg-chart{position:absolute;left:0;right:0;bottom:0;width:100%;height:40%}
+@media (max-width:700px){.gl-bg-chart{height:16%;opacity:.7}}
+/* ===== END hero scroll scene ===== */
+------------------------------------------------------------------
+ 
+PIECE 3 of 3: the animation
+If you already added the earlier version: find  /* ===== Hero scroll scene  and select from the <script> line above it
+   down to its </script>, then paste this over it.
+If not: paste this on the line just ABOVE </body> at the very bottom.
+------------------------------------------------------------------
+<script>
 /* ===== Hero scroll scene: the loop draws as visitors scroll ===== */
 (function(){
   const scene = document.getElementById('gl-scene'); if (!scene) return;
@@ -612,6 +663,14 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLovLl6nPu4-kEgo
   const ring = document.getElementById('gl-ring'), cap = document.getElementById('gl-loop-cap');
   const center = document.getElementById('gl-loop-center'), hint = scene.querySelector('.gl-scroll-hint');
   const pills = Array.from(scene.querySelectorAll('.gl-pill')), nav = document.querySelector('.gl-nav');
+  const loop = scene.querySelector('.gl-loop'), glow = document.getElementById('gl-bg-glow'), grid = scene.querySelector('.gl-bg-grid');
+  const bgLine = document.getElementById('gl-bg-line'), bgDot = document.getElementById('gl-bg-dot'), areaRect = document.getElementById('gl-area-rect');
+  const L = bgLine.getTotalLength(); bgLine.style.strokeDasharray = L;
+  let cx = 0, cy = 0, R = 0;
+  function measure() { // where the loop sits inside the banner
+    const lr = loop.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+    cx = lr.left + lr.width / 2 - hr.left; cy = lr.top + lr.height / 2 - hr.top; R = lr.width * 0.35;
+  }
   const steps = [
     { name: 'Check',  text: '<strong>01 Check:</strong> we review your social pages, ads and tracking.' },
     { name: 'Launch', text: '<strong>02 Launch:</strong> a clear plan with KPIs, budgets and creatives goes live.' },
@@ -631,6 +690,16 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLovLl6nPu4-kEgo
     const i = Math.min(3, Math.floor(f * 4 + 0.0001));
     pills.forEach((el, k) => { el.classList.toggle('on', k === i); el.classList.toggle('done', k < i); });
     if (i !== lastStep) { cap.innerHTML = steps[i].text; center.textContent = steps[i].name; lastStep = i; }
+    // background follows the loop
+    const a = f * Math.PI * 2;
+    glow.style.transform = 'translate(' + (cx + R * Math.sin(a) - 280) + 'px,' + (cy - R * Math.cos(a) - 280) + 'px) scale(' + (0.85 + f * 0.35) + ')';
+    grid.style.opacity = 0.35 + f * 0.5;
+    grid.style.transform = 'translateY(' + (-f * 48) + 'px)';
+    bgLine.style.strokeDashoffset = L * (1 - f);
+    bgLine.style.opacity = f > 0.005 ? 1 : 0;
+    const pt = bgLine.getPointAtLength(L * f); bgDot.setAttribute('cx', pt.x); bgDot.setAttribute('cy', pt.y);
+    areaRect.setAttribute('width', pt.x);
+    bgDot.style.opacity = f > 0.01 ? 1 : 0;
   }
   function onScroll() {
     if (!pinned) return;
@@ -651,6 +720,7 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLovLl6nPu4-kEgo
     scene.classList.add('is-pinned');
     pinned = window.innerWidth >= 900 && wrap.offsetHeight <= window.innerHeight - navH;
     scene.classList.toggle('is-pinned', pinned);
+    measure();
     if (pinned) onScroll(); else if (!played) render(0);
   }
   setup();
@@ -659,5 +729,6 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwLovLl6nPu4-kEgo
   window.addEventListener('resize', setup);
 })();
 </script>
+<!-- ===== END hero scroll scene script ===== -->
 </body>
 </html>
